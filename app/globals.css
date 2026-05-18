@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/*
+  ─────────────────────────────────────────────────────────────
+  HEIST DIRECTOR — Sistema de diseño noir
+
+  En Tailwind v4 los tokens se definen aquí con @theme.
+  Cada token "--color-X-Y" genera las clases:
+    bg-X-Y, text-X-Y, border-X-Y, ring-X-Y, etc.
+  El token "--font-mono" sobreescribe la fuente monospace base.
+  ─────────────────────────────────────────────────────────────
+*/
+
+@theme {
+  /* Paleta noir */
+  --color-noir-black:  #070707;
+  --color-noir-gold:   #C9A84C;
+  --color-noir-red:    #C94C4C;
+  --color-noir-gray:   #1A1A1A;
+  --color-noir-smoke:  #2E2E2E;
+  --color-noir-dim:    #4A4A4A;
+  --color-noir-muted:  #787878;
+  --color-noir-light:  #B8B8B8;
+  --color-noir-white:  #EDEDED;
+
+  /* Fuente — var(--font-jetbrains) se inyecta desde layout.tsx */
+  --font-mono: var(--font-jetbrains), ui-monospace, "Courier New", monospace;
+  --font-sans: var(--font-jetbrains), ui-monospace, "Courier New", monospace;
+}
+
+/* ── Estilos base ── */
+html {
+  background-color: #070707;
+  color: #B8B8B8;
+}
+
+body {
+  font-family: var(--font-mono);
+  min-height: 100dvh;
+}
+
+/* ── Scrollbar estilo noir ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1A1A1A;
+}
+::-webkit-scrollbar-thumb {
+  background: #4A4A4A;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A84C;
+}
+
+/* ── Selección de texto ── */
+::selection {
+  background: #C9A84C22;
+  color: #C9A84C;
+}
+
+/* ── Animación cursor parpadeante (para el narrative player) ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* ── Scanline effect (opcional, para la vista de película) ── */
+@keyframes scanline {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+.scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+}
