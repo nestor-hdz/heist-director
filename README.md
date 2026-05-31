@@ -1,5 +1,7 @@
 # Heist Director — AI Noir Narrative Game
 
+**[▶ Play Live](https://heist-director.vercel.app)**
+
 A Next.js + Supabase game where players write a heist plan and Claude turns it into a cinematic noir film reveal.
 
 ---
